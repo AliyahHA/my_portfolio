@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline profil étudiants | Votre Nom</title>
+  <meta name="description" content="Un pipeline dbt et Snowflake qui suit l'évolution du profil des étudiants Data d'OpenClassrooms de 2022 à 2025, comparé à la population française.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="en" href="../../projects/dbt-pipeline.html">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="todo">Votre Nom</span></a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Menu principal">
+          <a href="../index.html#work" aria-current="page">Projets</a>
+          <a href="../index.html#watch">Veille</a>
+          <a href="../index.html#about">À propos</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Activer ou désactiver le mode sombre">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn lang-btn" href="../../projects/dbt-pipeline.html" hreflang="en" lang="en" title="English version" aria-label="English version">EN</a>
+        <button class="icon-btn menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#work">← Tous les projets</a>
+        <p class="mono-label" style="margin-top:32px">Projet 02 · dbt · Snowflake · SQL</p>
+        <h1>Qui étudie la data chez OpenClassrooms, et est-ce que ça change ?</h1>
+        <figure class="cover"><img src="../../images/projects/dbt-pipeline.png" alt="Histogramme des écarts 2025 entre les étudiants Data d'OpenClassrooms et la population française, en points de pourcentage : Île-de-France +21,6, hommes +18,1, 30–34 ans +12,7, 25–29 ans +11,0, Corse −0,5, 20–24 ans −1,9, 55–59 ans −8,5, 60 ans et plus −10,7, femmes −18,1." onerror="this.remove()"></figure>
+        <p class="lead">OpenClassrooms voulait savoir si ses étudiants Data ressemblent au reste de la France. J'ai construit un pipeline dbt qui nettoie quatre ans d'inscriptions, protège l'identité des étudiants et compare chaque groupe aux chiffres de la population nationale.</p>
+
+        <dl class="case-meta">
+          <div><dt>Client</dt><dd>OpenClassrooms (projet de formation)</dd></div>
+          <div><dt>Rôle</dt><dd>Data analyst, des données brutes à un pipeline testé</dd></div>
+          <div><dt>Outils</dt><dd>dbt · Snowflake · SQL</dd></div>
+          <div><dt>Liens</dt><dd><a href="https://github.com/AliyahHA/Building-DBT-pipeline">Dépôt GitHub</a></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="figures">
+          <div class="figure-stat"><b>4 647</b><span>inscriptions de 2022 à 2025</span></div>
+          <div class="figure-stat"><b>58</b><span>tests automatiques à chaque build</span></div>
+          <div class="figure-stat"><b>0</b><span>identifiant étudiant dans les tables de sortie</span></div>
+          <div class="figure-stat"><b>2</b><span>commandes pour tout reconstruire : <code>dbt seed</code>, <code>dbt build</code></span></div>
+        </div>
+      </div>
+    </section>
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">01 · Contexte</p>
+        <div>
+          <h2>Contexte et besoin métier</h2>
+          <p>OpenClassrooms veut que ses formations soient ouvertes à tous. Pour le vérifier, l'équipe devait voir qui s'inscrit vraiment au parcours Data : âge, genre, région, et comment cela a évolué depuis 2022.</p>
+          <p>Les chiffres bruts ne disent pas grand-chose. 70 % d'hommes n'a de sens que si l'on sait que la France compte environ 49 % d'hommes. Le vrai besoin était donc : <strong>comparer les étudiants à la population française, année par année, sans jamais exposer un seul étudiant</strong>, et d'une façon que l'équipe peut relancer chaque année.</p>
+        </div>
+      </div>
+    </section>
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">02 · Données</p>
+        <div>
+          <h2>Données : sources, qualité, limites</h2>
+          <h3>Sources</h3>
+          <ul>
+            <li><strong>Étudiants :</strong> 4 647 inscriptions (4 010 étudiants différents), avec tranche d'âge, genre, région et année de début. Chargées dans Snowflake.</li>
+            <li><strong>INSEE :</strong> estimations de la population française par région, sexe et tranche d'âge, 2022–2025, sur insee.fr. J'ai remis en forme le classeur et l'ai chargé comme seed dbt.</li>
+          </ul>
+          <h3>Problèmes de qualité trouvés et corrigés</h3>
+          <ul>
+            <li>Le genre manquait pour 1 246 inscriptions (27 %). Je les ai marquées « Not assigned » au lieu de les laisser vides, et je les ai exclues des pourcentages par genre pour que les deux côtés aient la même base.</li>
+            <li>Les deux sources n'écrivaient pas les choses pareil : « 20 à 24 ans » contre « 20-24 ans », « DOM » contre « DROM », « Centre-Val-de-Loire » contre « Centre-Val de Loire ». J'ai aligné l'INSEE sur les libellés d'OpenClassrooms.</li>
+            <li>Le fichier INSEE contenait des totaux France, et les régions d'outre-mer à la fois une par une et ensemble. J'ai retiré ces lignes pour que personne ne soit compté deux fois.</li>
+          </ul>
+          <h3>Limites des données</h3>
+          <ul>
+            <li>Uniquement les étudiants du parcours Data : rien sur les autres formations.</li>
+            <li>L'âge est donné par tranches, pas en âge exact.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">03 · Démarche</p>
+        <div>
+          <h2>Démarche : choix, outils, étapes</h2>
+          <h3>1. Protéger les étudiants d'abord</h3>
+          <p>L'identifiant étudiant est haché (SHA-2) dès son entrée dans le pipeline. Chaque table de sortie compte des groupes d'étudiants, jamais une personne. Le travail reste ainsi conforme au RGPD.</p>
+          <h3>2. Deux couches : staging, puis marts</h3>
+          <p>Le staging nettoie chaque source. Chaque mart répond à une question : inscriptions par année, par âge, par genre, par région, et fréquence de réinscription. Une table finale réunit âge, genre et région, prête pour l'analyse.</p>
+          <h3>3. Une mesure simple de l'écart</h3>
+          <p>Pour chaque groupe, je compare sa part parmi les étudiants à sa part dans la population française. La différence, en points de pourcentage, est l'écart. Au-dessus de zéro, le groupe est surreprésenté.</p>
+          <h3>4. Des tests à chaque exécution</h3>
+          <p>58 tests dbt vérifient les valeurs vides, les catégories inattendues et les doublons. Si la source change, le build échoue avant que quelqu'un ne lise un chiffre faux.</p>
+
+          <figure>
+            <img src="../../images/projects/dbt-lineage.png" alt="Graphe de lignage dbt : la source étudiants et le seed INSEE alimentent chacun un modèle de staging ; le staging alimente cinq marts, et les marts âge, genre et région alimentent la table finale." loading="lazy">
+            <figcaption>Le pipeline : deux sources, deux modèles de staging, cinq marts, une table finale.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">04 · Résultats</p>
+        <div>
+          <h2>Résultats, impact et recommandation</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Question</th><th>Ce que montrent les données</th></tr></thead>
+              <tbody>
+                <tr><td>Volume</td><td>1 696 inscriptions en 2022, 850 en 2024, puis une remontée de 12 % à 951 en 2025</td></tr>
+                <tr><td>Genre</td><td>Environ 70 % d'hommes chaque année, contre 49 % en France : un écart de +18 à +22 points qui ne se réduit pas</td></tr>
+                <tr><td>Âge</td><td>Les 25–34 ans sont surreprésentés (+11 à +19 points). L'écart des 20–24 ans se réduit, de −6,3 à −1,9 points</td></tr>
+                <tr><td>Région</td><td>L'Île-de-France est loin devant (+21 à +35 points). La Corse n'a aucun étudiant</td></tr>
+                <tr><td>Réinscriptions</td><td>3 442 étudiants inscrits une fois, 502 deux fois, 66 trois fois ou plus</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Recommandation :</strong> cibler les actions de communication vers les femmes et vers les régions hors Île-de-France, et relancer le pipeline chaque année pour voir si cela fonctionne.</div>
+          <h3>Impact</h3>
+          <p>L'équipe dispose d'une table propre et testée au lieu d'exports bruts, et peut la mettre à jour chaque année avec deux commandes. À la fin de mon essai Snowflake, j'ai reconstruit tout le projet sur un nouveau compte à partir du code seul, avec les mêmes résultats.</p>
+        </div>
+      </div>
+    </section>
+    <section class="case-section" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">05 · Limites</p>
+        <div>
+          <h2>Limites et suites</h2>
+          <h3>Limites</h3>
+          <ul>
+            <li>27 % des inscriptions n'ont pas de genre : les chiffres par genre reposent sur les 73 % restants.</li>
+            <li>Les étudiants sont comparés à toute la population française, pas aux personnes susceptibles de suivre une formation data.</li>
+            <li>Le pipeline montre qui s'inscrit, pas pourquoi. Il ne peut pas expliquer les écarts à lui seul.</li>
+          </ul>
+          <h3>Suites</h3>
+          <ul>
+            <li>Comparer à une référence plus proche, comme les demandeurs d'emploi ou les diplômés.</li>
+            <li>Ajouter un tableau de bord sur la table finale pour que les équipes non techniques suivent les écarts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <nav class="pager" aria-label="Projets">
+        <a class="prev" href="drinking-water.html"><span>← Projet précédent</span><strong>Où une ONG doit-elle investir dans l'eau potable ?</strong></a>
+        <a class="next" href="data-quality.html"><span>Projet suivant →</span><strong>Des règles de qualité qui tournent après chaque correction</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="copyright">© 2026 <span class="todo">Votre Nom</span> · <a href="../index.html">Retour au portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../../script.js"></script>
+</body>
+</html>

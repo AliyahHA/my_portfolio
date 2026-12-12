@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="fr" href="fr/index.html">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,6 +29,7 @@
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
+        <a class="icon-btn lang-btn" href="fr/index.html" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">FR</a>
         <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -45,7 +47,7 @@
           <h1><span class="todo">Your Name</span></h1>
           <p class="lead">I'm a data analyst. I turn public and business data into clear recommendations, and into checks that teams can trust and re-run.</p>
           <p class="lead todo">One or two sentences on your background: past sector, years of experience, what you bring that other analysts don't.</p>
-          <p class="aside">Recent work: a Power BI study on <a href="projects/drinking-water.html">where an NGO should invest in drinking water</a>, and <a href="projects/data-quality.html">data-quality rules that re-run after every fix</a>.</p>
+          <p class="aside">Recent work: a Power BI study on <a href="projects/drinking-water.html">where an NGO should invest in drinking water</a>, a dbt pipeline on <a href="projects/dbt-pipeline.html">who studies data at OpenClassrooms</a>, and <a href="projects/data-quality.html">data-quality rules that re-run after every fix</a>.</p>
         </div>
       </div>
     </section>
@@ -72,8 +74,20 @@
               </a>
             </li>
             <li>
-              <a class="project" href="projects/data-quality.html">
+              <a class="project" href="projects/dbt-pipeline.html">
                 <span class="num">02</span>
+                <span class="thumb"><img src="images/projects/dbt-pipeline.png" alt="" loading="lazy" onerror="this.remove()"></span>
+                <div>
+                  <h3>Who studies data at OpenClassrooms, and is it changing?</h3>
+                  <p>A dbt pipeline in Snowflake that compares four years of student enrolments with the French population, with student IDs hashed and 58 tests on every run.</p>
+                  <span class="tag">dbt · Snowflake · SQL</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="project" href="projects/data-quality.html">
+                <span class="num">03</span>
                 <span class="thumb"><img src="images/projects/data-quality.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
                 <div>
                   <h3>Data-quality rules that re-run after every fix</h3>
@@ -84,9 +98,8 @@
               </a>
             </li>
 
-            <!-- TEMPLATE for projects 03–10: copy projects/_template.html, turn this <div> into an <a href="projects/your-page.html">,
+            <!-- TEMPLATE for projects 04–10: copy projects/_template.html, turn this <div> into an <a href="projects/your-page.html">,
                  and put <img src="images/projects/your-page.jpg" alt="" loading="lazy" onerror="this.remove()"> inside the thumb -->
-            <li><div class="project"><span class="num">03</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
             <li><div class="project"><span class="num">04</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
             <li><div class="project"><span class="num">05</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
             <li><div class="project"><span class="num">06</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>

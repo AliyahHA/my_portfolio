@@ -7,7 +7,8 @@ Plain HTML + CSS + a few lines of JS. No build step.
 - `projects/*.html`: one page per project
 - `projects/_template.html`: blank project page to copy
 - `style.css`: the design (light / dark, with a toggle in the top bar)
-- `script.js`: theme toggle and the mobile menu
+- `script.js`: theme toggle, language switch and the mobile menu
+- `fr/`: the French version (`fr/index.html`, `fr/projects/*.html`). The EN/FR button next to the theme toggle links each page to its translation.
 
 ## Every project page has the 5 parts the brief asks for
 1. Context / business need
@@ -21,6 +22,7 @@ Plain HTML + CSS + a few lines of JS. No build step.
 2. In `index.html`, in the `#work` list, turn the matching `<div class="project">` into
    `<a class="project" href="projects/my-project.html">` (see projects 01–02) and add the `→` arrow.
 3. Update the "Next project" / "Previous project" links at the bottom of the neighbouring pages.
+4. Add the French version in `fr/projects/` (same file name) and in `fr/index.html`, and point each page's language button at the other.
 
 ## Placeholders
 Anything with a **yellow background and dashed underline** is a placeholder.

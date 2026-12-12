@@ -16,6 +16,14 @@
     });
   }
 
+  // Language switch: keep the section you were reading (#work, #about...).
+  var langBtn = document.querySelector('.lang-btn');
+  if (langBtn) {
+    langBtn.addEventListener('click', function () {
+      if (location.hash) langBtn.setAttribute('href', langBtn.getAttribute('href').split('#')[0] + location.hash);
+    });
+  }
+
   var menuBtn = document.querySelector('.menu-btn');
   var nav = document.querySelector('.nav');
   if (menuBtn && nav) {

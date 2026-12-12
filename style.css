@@ -109,6 +109,7 @@ img { max-width: 100%; display: block; }
 }
 .icon-btn:hover { background: var(--surface); }
 .icon-btn svg { width: 20px; height: 20px; }
+.lang-btn { font: 0.72rem/1 var(--mono); letter-spacing: 0.04em; text-decoration: none; }
 .menu-btn { display: none; }
 .theme-btn .moon { display: none; }
 :root[data-theme="dark"] .theme-btn .sun { display: none; }
