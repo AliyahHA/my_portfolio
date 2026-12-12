@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Data Analyst</title>
+  <meta name="description" content="Data analyst portfolio: selected projects, technology watch, background and contact.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="todo">Your Name</span></a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#watch">Watch</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="avatar todo">Photo<br>220×220</div>
+        <div>
+          <h1><span class="todo">Your Name</span></h1>
+          <p class="lead">I'm a data analyst. I turn public and business data into clear recommendations, and into checks that teams can trust and re-run.</p>
+          <p class="lead todo">One or two sentences on your background: past sector, years of experience, what you bring that other analysts don't.</p>
+          <p class="aside">Recent work: a Power BI study on <a href="projects/drinking-water.html">where an NGO should invest in drinking water</a>, and <a href="projects/data-quality.html">data-quality rules that re-run after every fix</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WORK ================= -->
+    <section class="section" id="work">
+      <div class="wrap section-grid">
+        <p class="mono-label">Selected work</p>
+        <div>
+          <h2>My projects.</h2>
+          <p class="intro">Ranked by relevance. Each one follows the same structure: context and business need, data, approach, results and recommendations, limits and next steps.</p>
+
+          <ol class="project-list">
+            <li>
+              <a class="project" href="projects/drinking-water.html">
+                <span class="num">01</span>
+                <span class="thumb"><img src="images/projects/drinking-water.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <div>
+                  <h3>Where should an NGO invest in drinking water?</h3>
+                  <p>A Power BI dashboard that turns five datasets on water access, mortality, population and political stability into one recommendation: build water services in rural Madagascar.</p>
+                  <span class="tag">Power BI dashboard</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="project" href="projects/data-quality.html">
+                <span class="num">02</span>
+                <span class="thumb"><img src="images/projects/data-quality.jpg" alt="" loading="lazy" onerror="this.remove()"></span>
+                <div>
+                  <h3>Data-quality rules that re-run after every fix</h3>
+                  <p>Rebuilt a wine merchant's product-data cleaning so quality rules are written once and block the analysis until they pass. Compared two tools on the same 24 known errors.</p>
+                  <span class="tag">Python · Data quality · In progress</span>
+                </div>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+
+            <!-- TEMPLATE for projects 03–10: copy projects/_template.html, turn this <div> into an <a href="projects/your-page.html">,
+                 and put <img src="images/projects/your-page.jpg" alt="" loading="lazy" onerror="this.remove()"> inside the thumb -->
+            <li><div class="project"><span class="num">03</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">04</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">05</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">06</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">07</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">08</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">09</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+            <li><div class="project"><span class="num">10</span><span class="thumb"></span><div><h3 class="todo">Project title</h3><p class="todo">One or two sentences: the question, and the answer you delivered.</p><span class="tag todo">Type of project</span></div></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNOLOGY WATCH ================= -->
+    <section class="section" id="watch">
+      <div class="wrap section-grid">
+        <p class="mono-label">Technology watch</p>
+        <div>
+          <h2>How I stay current.</h2>
+          <p class="intro">Data tools change fast. This is how I find new tools and methods, test them, and decide what to adopt.</p>
+
+          <div class="watch-cols">
+            <div>
+              <h3>Sources</h3>
+              <ul>
+                <li>Official documentation and release notes</li>
+                <li>GitHub: activity, issues, who maintains it</li>
+                <li class="todo">Newsletters or blogs you follow</li>
+                <li class="todo">Communities (Slack, LinkedIn, meetups)</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Routine</h3>
+              <ul>
+                <li class="todo">Weekly: skim feeds (tool, ~30 min)</li>
+                <li class="todo">Monthly: test one tool on real data</li>
+                <li>Every AI claim checked against an official source before I use it</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Criteria</h3>
+              <ul>
+                <li>Quality: does it catch the real problems?</li>
+                <li>Robustness and bias</li>
+                <li>Cost and time</li>
+                <li>Reproducibility</li>
+                <li>Safety and compliance (GDPR)</li>
+                <li>Maintainability</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>On my radar</caption>
+              <thead><tr><th>Tool / method</th><th>What for</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Pandera</td><td>Data-quality rules on dataframes</td><td><span class="status adopt">Adopted</span></td></tr>
+                <tr><td>Great Expectations</td><td>Data validation with generated reports</td><td><span class="status watch">Revisit after 2.0</span></td></tr>
+                <tr><td>dbt + DuckDB</td><td>Quality rules as SQL tests on a local database</td><td><span class="status watch">Watching</span></td></tr>
+                <tr><td>Pointblank</td><td>Validation reports business users can read</td><td><span class="status watch">Watching</span></td></tr>
+                <tr><td>AI code assistants</td><td>Auditing notebooks and drafting checks; every output verified and logged</td><td><span class="status adopt">In use</span></td></tr>
+                <tr><td class="todo">Add a tool</td><td class="todo">What for</td><td class="todo">Status</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="wrap section-grid">
+        <p class="mono-label">Background</p>
+        <div>
+          <h2>About me.</h2>
+          <p class="intro todo">The short version, in one sentence.</p>
+
+          <div class="about-grid">
+            <div>
+              <p class="todo">Your story: where you worked before, why you moved into data, what kind of problems you like to solve.</p>
+              <h3 style="margin-top:32px">How I work</h3>
+              <ul class="principles">
+                <li><strong>Restate the need.</strong> Who decides what with this analysis, and how will we know it worked?</li>
+                <li><strong>Compare before choosing.</strong> At least two options, measured on the same data and criteria.</li>
+                <li><strong>Make it re-runnable.</strong> Recorded cleaning steps, quality rules, no hand edits.</li>
+                <li><strong>Hand it over.</strong> A short training and a one-page guide so the team can use the work without me.</li>
+              </ul>
+            </div>
+            <dl class="facts">
+              <div><dt>Role</dt><dd>Data analyst</dd></div>
+              <div><dt>Based in</dt><dd class="todo">City, country</dd></div>
+              <div><dt>Training</dt><dd>OpenClassrooms, Data Analyst path</dd></div>
+              <div><dt>Tools</dt><dd>Python · pandas · Power BI · DAX · Power Query</dd></div>
+              <div><dt>Languages</dt><dd class="todo">e.g. English, French</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">Contact</p>
+        <div>
+          <h2>Get in touch.</h2>
+          <p class="intro">If you need an analyst who can take a business question to a clear recommendation, email is the best way to reach me.</p>
+          <div class="contact-list">
+            <a href="mailto:you@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email <span class="handle todo">you@example.com</span></a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn <span class="handle todo">your-handle</span></a>
+            <a href="https://github.com/AliyahHA"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub <span class="handle">AliyahHA</span></a>
+            <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>Résumé <span class="handle todo">PDF</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top"><span class="todo">Your Name</span></a>
+          <p>Data analyst. From business question to clear recommendation.</p>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul><li><a href="#work">Work</a></li><li><a href="#watch">Technology watch</a></li><li><a href="#about">About</a></li></ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul><li><a href="mailto:you@example.com">Email</a></li><li><a href="#">LinkedIn</a></li><li><a href="https://github.com/AliyahHA">GitHub</a></li></ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 <span class="todo">Your Name</span></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
