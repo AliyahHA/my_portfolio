@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export Market Study | Your Name</title>
+  <meta name="description" content="Grouping 140 countries with PCA and clustering to find where a French organic chicken producer should export first.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="fr" href="../fr/projects/export-market.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="todo">Your Name</span></a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Main">
+          <a href="../index.html#work" aria-current="page">Work</a>
+          <a href="../index.html#watch">Watch</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn lang-btn" href="../fr/projects/export-market.html" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">FR</a>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#work">← All work</a>
+        <p class="mono-label" style="margin-top:32px">Project 06 · Python · Clustering · Market study</p>
+        <h1>Which countries to target for exporting organic chicken?</h1>
+        <figure class="cover"><img src="../images/projects/export-market.png" alt="Scatter plot of 140 countries, GDP per person against distance to France. The 37 countries of the target group sit low and to the right: rich and close to France. 19 of them form the shortlist, including Germany and the United Kingdom. Japan, Hong Kong and the UAE are rich but far away." onerror="this.remove()"></figure>
+        <p class="lead">A French organic chicken producer wanted to start exporting but hadn't chosen a country. Using open data on 140 countries, I grouped the countries that look alike, found the group to target first, and narrowed it to a shortlist for a detailed market study.</p>
+
+        <dl class="case-meta">
+          <div><dt>Client</dt><dd>La Poule qui Chante, an organic chicken producer (training project)</dd></div>
+          <div><dt>Role</dt><dd>Data analyst, from open data to a shortlist of markets</dd></div>
+          <div><dt>Tools</dt><dd>Python · pandas · scikit-learn (PCA, k-means) · SciPy · Seaborn</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/AliyahHA/export-market-clustering-python">GitHub repository</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="figures">
+          <div class="figure-stat"><b>140</b><span>countries, 94% of the world's population</span></div>
+          <div class="figure-stat"><b>8</b><span>data sources joined into one table</span></div>
+          <div class="figure-stat"><b>37</b><span>countries in the target group</span></div>
+          <div class="figure-stat"><b>19</b><span>countries on the shortlist</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">01 · Context</p>
+        <div>
+          <h2>Context and business need</h2>
+          <p>An organic chicken costs more than a standard one. So the company needs markets where people can afford it, where delivery is easy, and where buyers already import poultry.</p>
+          <p>The brief asked for <strong>groups of countries</strong> built with clustering, and a clear first target that the sales team could study in detail.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">02 · Data</p>
+        <div>
+          <h2>Data: sources, quality, limits</h2>
+          <h3>Sources</h3>
+          <ul>
+            <li><strong>FAO</strong> (provided): poultry production, imports, exports and consumption per person, and population.</li>
+            <li><strong>World Bank</strong>: GDP per person, political stability, urban population, logistics performance and customs tariffs.</li>
+            <li><strong>CEPII</strong>: distance to France. <strong>FAOSTAT</strong>: country codes to join it all.</li>
+          </ul>
+          <h3>Quality</h3>
+          <ul>
+            <li>I joined the files on FAO and ISO3 country codes and fixed outdated codes along the way.</li>
+            <li>The 2017 logistics index was missing, so I filled it from the 2016 and 2018 values.</li>
+          </ul>
+          <h3>Limits of the data</h3>
+          <ul>
+            <li>The data is from 2017, and the United Kingdom has left the EU since.</li>
+            <li>The tariff is an average over all products, not specific to poultry.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">03 · Approach</p>
+        <div>
+          <h2>Approach: choices, tools, steps</h2>
+          <h3>1. Chose 11 variables with a PESTEL analysis</h3>
+          <p>I created 4 of them myself: population growth over 10 years, import dependency, self-sufficiency, and the tariff French exports actually pay, set to 0% inside the EU.</p>
+          <h3>2. Standardised the variables</h3>
+          <p>So each one counts equally. I used the log of population, so China and India don't dominate.</p>
+          <h3>3. Reduced them with PCA</h3>
+          <p>4 axes keep 75% of the information. The first one is wealth, stability and logistics. The second separates the big producers from the small importers.</p>
+          <h3>4. Grouped the countries two ways</h3>
+          <p>Hierarchical clustering (Ward method) and k-means, both with 4 groups. 117 of the 140 countries land in the same group either way.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">04 · Results</p>
+        <div>
+          <h2>Results, impact and recommendation</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Target group, on average</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>GDP per person</td><td>$53,700</td></tr>
+                <tr><td>Distance to France</td><td>2,100 km</td></tr>
+                <tr><td>Customs tariff</td><td>0.5%</td></tr>
+                <tr><td>Poultry eaten per person per year</td><td>26 kg</td></tr>
+                <tr><td>Share of poultry imported</td><td>58%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>France is in this group too, so these markets look like the one the company already knows. Within it, I kept the countries that import more than 30% of their poultry and aren't exporters: 19 countries.</p>
+          <div class="callout"><strong>What I recommended:</strong> start with Germany and the United Kingdom, the two biggest markets near France, with no customs duties in 2017. Then Austria, Sweden, Czechia, Switzerland and Ireland. Keep the UAE, Hong Kong and Japan for later: rich importers, but 5,000 to 9,700 km away.</div>
+          <h3>Impact</h3>
+          <p>The company goes from "where in the world?" to a short, ranked list it can study country by country.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">05 · Limits</p>
+        <div>
+          <h2>Limits and next steps</h2>
+          <h3>Limits</h3>
+          <ul>
+            <li>The data doesn't say how much people would pay for organic chicken.</li>
+            <li>Brexit has changed trade with the United Kingdom since 2017.</li>
+          </ul>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Update the data and check UK tariffs and rules after Brexit.</li>
+            <li>Add the size of the organic food market in each shortlisted country.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="sanitoral-powerbi.html"><span>← Previous project</span><strong>Which projects are going over budget, and where?</strong></a>
+        <a class="next" href="data-quality.html"><span>Next project →</span><strong>Data-quality rules that re-run after every fix</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="copyright">© 2026 <span class="todo">Your Name</span> · <a href="../index.html">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
