@@ -42,7 +42,7 @@
         <a class="crumb" href="../index.html#work">← Tous les projets</a>
         <p class="mono-label" style="margin-top:32px">Projet 01 · Tableau de bord Power BI</p>
         <h1>Où une ONG doit-elle investir dans l'eau potable ?</h1>
-        <figure class="cover"><img src="../../images/projects/drinking-water.jpg" alt="Le tableau de bord Power BI : une carte du monde de l'accès à l'eau, des cartes KPI (stabilité politique, population, part urbaine, accès de base, accès géré en toute sécurité, mortalité), un histogramme empilé des niveaux d'accès par continent, et une courbe de l'accès et de la stabilité depuis 2000." onerror="this.remove()"></figure>
+        <figure class="cover"><img src="../../images/projects/drinking-water.png" alt="Graphique à bulles de 54 pays africains en 2017 : part de la population ayant un accès de base à l'eau potable en fonction de la stabilité politique, taille des bulles selon la population. Madagascar est mis en évidence à 54 % d'accès de base et une stabilité de −0,3, plus stable que les pays où l'accès est le plus faible, comme le Tchad, le Soudan du Sud, la RD Congo et l'Éthiopie." onerror="this.remove()"></figure>
         <p class="lead">Un projet, un pays, un budget limité. J'ai construit un tableau de bord Power BI qui réunit cinq jeux de données sur l'accès à l'eau, la santé, la population et la stabilité politique pour aboutir à une recommandation claire.</p>
 
         <dl class="case-meta">
@@ -81,7 +81,7 @@
 
           <h3>Sources</h3>
           <ul>
-            <li><strong>Cinq jeux de données fournis avec le brief :</strong> accès à l'eau potable de base et gérée en toute sécurité, mortalité liée à l'eau insalubre, stabilité politique, population, et une liste pays–région. <span class="todo">Indiquer les organismes d'origine (ex. OMS / UNICEF) et les années couvertes.</span></li>
+            <li><strong>Cinq jeux de données fournis avec le brief :</strong> accès à l'eau potable de base et gérée en toute sécurité, mortalité liée à l'eau insalubre, stabilité politique, population, et une liste pays–région. L'accès à l'eau (2000–2017) et la mortalité (2016) viennent de l'Observatoire mondial de la santé de l'OMS. La population et la stabilité politique (2000–2018) viennent de FAOSTAT.</li>
             <li><strong>Liste des pays M49 de l'ONU</strong>, ajoutée car le fichier d'origine regroupait les pays par régions sanitaires de l'OMS, pas par continent.</li>
             <li><strong>Population urbaine de la Banque mondiale</strong> (SP.URB.TOTL.IN.ZS), ajoutée car la calculer à partir du fichier population donnait des valeurs impossibles, au-dessus de 100 %.</li>
           </ul>
@@ -157,10 +157,14 @@
               </tbody>
             </table>
           </div>
-          <p class="todo">Nommer l'indice de stabilité et son échelle (ex. « indice de stabilité politique, de −2,5 à +2,5 ») pour qu'un lecteur puisse interpréter −0,3 et +0,09.</p>
+          <p>La stabilité correspond à l'indice de stabilité politique de FAOSTAT, issu des indicateurs de gouvernance de la Banque mondiale. 0 correspond à peu près à la moyenne mondiale, et plus la valeur est haute, plus le pays est stable. Dans ces données, il va de −3,3 à +2,0.</p>
 
           <div class="callout"><strong>Recommandation : créer des services d'eau à Madagascar.</strong> Environ 12 millions de personnes n'ont pas d'accès de base à l'eau, surtout en zone rurale, et le pays est assez stable pour mener un projet.</div>
 
+          <figure>
+            <img src="../../images/projects/drinking-water.jpg" alt="Le tableau de bord Power BI : une carte du monde de l'accès à l'eau, des cartes KPI (stabilité politique, population, part urbaine, accès de base, accès géré en toute sécurité, mortalité), un histogramme empilé des niveaux d'accès par continent, et une courbe de l'accès et de la stabilité depuis 2000." loading="lazy">
+            <figcaption>Le tableau de bord : carte, les six cartes KPI, niveaux d'accès par continent et évolution depuis 2000.</figcaption>
+          </figure>
           <h3>Impact</h3>
           <p>La cheffe de mission obtient un choix défendable par activité, avec les preuves sur la même page, au lieu d'une liste d'indicateurs à interpréter seule.</p>
         </div>
@@ -178,7 +182,7 @@
             <li>La mortalité est une photo de 2016 : elle ne dit pas si un pays s'améliore.</li>
           </ul>
           <h3>Suites</h3>
-          <ul class="todo">
+          <ul>
             <li>Pondérer les moyennes par continent selon la population.</li>
             <li>Ajouter l'évolution de la mortalité quand des années plus récentes seront publiées.</li>
             <li>Ajouter des données de coût et d'accès (ex. coût du projet par personne servie) pour comparer les pays sur la faisabilité, pas seulement le besoin.</li>

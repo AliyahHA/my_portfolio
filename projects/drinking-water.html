@@ -43,7 +43,7 @@
         <a class="crumb" href="../index.html#work">← All work</a>
         <p class="mono-label" style="margin-top:32px">Project 01 · Power BI dashboard</p>
         <h1>Where should an NGO invest in drinking water?</h1>
-        <figure class="cover"><img src="../images/projects/drinking-water.jpg" alt="The Power BI dashboard: a world map of water access, KPI cards for political stability, population, urban share, basic access, safely managed access and mortality, a stacked bar chart of access tiers by continent, and a line chart of access and stability since 2000." onerror="this.remove()"></figure>
+        <figure class="cover"><img src="../images/projects/drinking-water.png" alt="Bubble chart of 54 African countries in 2017: share of people with basic drinking water against political stability, bubble size by population. Madagascar is highlighted at 54% basic access and stability −0.3, more stable than the countries with the lowest access, such as Chad, South Sudan, DR Congo and Ethiopia." onerror="this.remove()"></figure>
         <p class="lead">One project, one country, a limited budget. I built a Power BI dashboard that turns five datasets on water access, health, population and political stability into one clear recommendation.</p>
 
         <dl class="case-meta">
@@ -87,7 +87,7 @@
 
           <h3>Sources</h3>
           <ul>
-            <li><strong>Five datasets provided with the brief:</strong> basic and safely managed drinking water access, mortality attributed to unsafe water, political stability, population, and a country–region list. <span class="todo">Name the organisations they come from (e.g. WHO / UNICEF) and the years covered.</span></li>
+            <li><strong>Five datasets provided with the brief:</strong> basic and safely managed drinking water access, mortality attributed to unsafe water, political stability, population, and a country–region list. Water access (2000–2017) and mortality (2016) come from the WHO Global Health Observatory. Population and political stability (2000–2018) come from FAOSTAT.</li>
             <li><strong>UN M49 country list</strong>, added because the original file grouped countries by WHO health regions, not by continent.</li>
             <li><strong>World Bank urban population</strong> (SP.URB.TOTL.IN.ZS), added because calculating it from the population file gave impossible values above 100%.</li>
           </ul>
@@ -167,10 +167,14 @@
               </tbody>
             </table>
           </div>
-          <p class="todo">Name the stability index and its scale (e.g. "political stability index, from −2.5 to +2.5") so a reader can interpret −0.3 and +0.09.</p>
+          <p>Stability is the political stability index from FAOSTAT, based on the World Bank governance indicators. 0 is about the world average and higher means more stable. In this data it runs from −3.3 to +2.0.</p>
 
           <div class="callout"><strong>Recommendation: create water services in Madagascar.</strong> About 12 million people have no basic water, most of them in rural areas, and the country is stable enough to run a project.</div>
 
+          <figure>
+            <img src="../images/projects/drinking-water.jpg" alt="The Power BI dashboard: a world map of water access, KPI cards for political stability, population, urban share, basic access, safely managed access and mortality, a stacked bar chart of access tiers by continent, and a line chart of access and stability since 2000." loading="lazy">
+            <figcaption>The dashboard: map, the six KPI cards, access tiers by continent and trends since 2000.</figcaption>
+          </figure>
           <h3>Impact</h3>
           <p>The head of mission gets one defensible choice per activity, with the evidence on the same page, instead of a list of indicators to interpret alone.</p>
         </div>
@@ -190,7 +194,7 @@
             <li>Mortality is a 2016 snapshot: it can't show whether a country is improving.</li>
           </ul>
           <h3>Next steps</h3>
-          <ul class="todo">
+          <ul>
             <li>Weight the continent averages by population.</li>
             <li>Add mortality trends once later years are published.</li>
             <li>Add cost and access data (e.g. project cost per person served) to compare countries on feasibility, not only need.</li>
