@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counterfeit Banknote Detection | Your Name</title>
+  <meta name="description" content="Comparing four machine learning models to tell genuine banknotes from counterfeits using six measurements, and delivering the chosen model as a script.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="fr" href="../fr/projects/counterfeit-banknotes.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span class="todo">Your Name</span></a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Main">
+          <a href="../index.html#work" aria-current="page">Work</a>
+          <a href="../index.html#watch">Watch</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn lang-btn" href="../fr/projects/counterfeit-banknotes.html" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">FR</a>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#work">← All work</a>
+        <p class="mono-label" style="margin-top:32px">Project 04 · Python · Machine learning</p>
+        <h1>Telling genuine banknotes from counterfeits</h1>
+        <figure class="cover"><img src="../images/projects/counterfeit-banknotes.png" alt="Scatter plot of 1,500 banknotes, length against lower margin: the 500 counterfeits sit to the left and higher up (shorter, bigger margin), the 1,000 genuine notes to the right and lower, with a small overlap in the middle." onerror="this.remove()"></figure>
+        <p class="lead">An anti-counterfeiting agency has a machine that measures six dimensions of every banknote. It needed an algorithm that spots fakes from those measurements alone. I compared four models, chose a logistic regression, and delivered it as a script that checks one note or a whole file.</p>
+
+        <dl class="case-meta">
+          <div><dt>Client</dt><dd>ONCFM, a national anti-counterfeiting agency (training project)</dd></div>
+          <div><dt>Role</dt><dd>Data analyst, from exploration to a working prediction script</dd></div>
+          <div><dt>Tools</dt><dd>Python · pandas · scikit-learn · Matplotlib · Seaborn</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/AliyahHA/counterfeit-banknote-detection">GitHub repository</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="figures">
+          <div class="figure-stat"><b>1,500</b><span>banknotes, 6 measurements each</span></div>
+          <div class="figure-stat"><b>4</b><span>models compared</span></div>
+          <div class="figure-stat"><b>123/125</b><span>test counterfeits caught by the chosen model</span></div>
+          <div class="figure-stat"><b>99.2%</b><span>accuracy on 375 test notes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">01 · Context</p>
+        <div>
+          <h2>Context and business need</h2>
+          <p>The agency's machine measures each note's diagonal, its height on both sides, its upper and lower margins, and its length. Checking notes by eye is slow, so the agency wanted a model that reads those six numbers and says <strong>genuine or counterfeit</strong>.</p>
+          <p>The brief asked me to compare four methods: logistic regression, k-nearest neighbours, random forest and k-means. Then I had to hand over something the agency could run on new notes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">02 · Data</p>
+        <div>
+          <h2>Data: sources, quality, limits</h2>
+          <h3>Sources</h3>
+          <ul>
+            <li><strong>1,500 labelled banknotes</strong>: 1,000 genuine and 500 counterfeit, with the six measurements in mm.</li>
+            <li><strong>A sample of new notes</strong>: 5 notes with no label, in the format the agency will use.</li>
+          </ul>
+          <h3>Quality</h3>
+          <ul>
+            <li>37 notes had no lower margin. Instead of dropping them, I filled the gap with a linear regression on the other five measurements (R² 0.48).</li>
+            <li>I didn't use the genuine/counterfeit label to fill them, because new notes won't have one.</li>
+          </ul>
+          <h3>Limits of the data</h3>
+          <ul>
+            <li>The data is a training set. Real counterfeits may change over time, so the model would need retraining.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">03 · Approach</p>
+        <div>
+          <h2>Approach: choices, tools, steps</h2>
+          <h3>1. Explored the measurements</h3>
+          <p>Counterfeits are shorter and have bigger margins. Length and lower margin are the strongest signals, and plotted together they already separate most notes.</p>
+          <h3>2. Split and scaled the data</h3>
+          <p>75% of the notes to train and 25% to test, keeping the 2:1 ratio of genuine to counterfeit in both. Then I scaled the six measurements.</p>
+          <h3>3. Compared the four models</h3>
+          <p>KNN with k = 9 chosen by cross-validation. For k-means, two clusters, each labelled by its majority, then each note predicted from its closest centre.</p>
+          <h3>4. Judged them on the costly mistake</h3>
+          <p>A counterfeit that passes as genuine is the worst error. So I looked at how many counterfeits each model catches, not only at overall accuracy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">04 · Results</p>
+        <div>
+          <h2>Results, impact and recommendation</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Model</th><th>Accuracy</th><th>Counterfeits caught</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Logistic regression</strong></td><td><strong>99.2%</strong></td><td><strong>123 / 125</strong></td></tr>
+                <tr><td>Random forest</td><td>99.2%</td><td>123 / 125</td></tr>
+                <tr><td>K-means</td><td>98.7%</td><td>123 / 125</td></tr>
+                <tr><td>KNN</td><td>98.9%</td><td>122 / 125</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Why logistic regression:</strong> it's as accurate as the random forest but simpler, and its weights are easy to explain. Length pushes towards genuine, the two margins towards counterfeit. It also gives a probability for each note, so the agency can raise the threshold to flag more borderline notes.</div>
+          <h3>Impact</h3>
+          <p>The agency gets a script it can run on a file of new notes or on a single note typed in. It returns a prediction and a probability for each one, and fills a missing lower margin the same way the notebook does.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">05 · Limits</p>
+        <div>
+          <h2>Limits and next steps</h2>
+          <h3>Limits</h3>
+          <ul>
+            <li>The test set holds only 125 counterfeits, so one more or one fewer error changes the rate by almost a point.</li>
+            <li>Only 7 of the 375 test notes fall between 0.2 and 0.8 probability, but 2 of the 3 errors are among them.</li>
+          </ul>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Send notes in that uncertain band for a manual check.</li>
+            <li>Retrain the model regularly on newly seized counterfeits.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="real-estate-sql.html"><span>← Previous project</span><strong>A real estate database built to answer market questions</strong></a>
+        <a class="next" href="data-quality.html"><span>Next project →</span><strong>Data-quality rules that re-run after every fix</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="copyright">© 2026 <span class="todo">Your Name</span> · <a href="../index.html">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
