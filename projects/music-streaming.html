@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Streaming Trends | ELGAILY Aliyah</title>
+  <meta name="description" content="Testing what drives popularity in a 114,000-track catalogue, and forecasting Pop's place in the Global Top 200 with Prophet.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="fr" href="../fr/projects/music-streaming.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">ELGAILY Aliyah</a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Main">
+          <a href="../index.html#work" aria-current="page">Work</a>
+          <a href="../index.html#watch">Watch</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn lang-btn" href="../fr/projects/music-streaming.html" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">FR</a>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#work">← All work</a>
+        <p class="mono-label" style="margin-top:32px">Project 07 · Python · Statistics · Forecasting</p>
+        <h1>What drives a song's popularity, and where is Pop heading?</h1>
+        <figure class="cover"><img src="../images/projects/music-streaming.png" alt="Line chart of the number of Pop tracks in Spotify's daily Global Top 200 from 2017 to late 2020, with a 30-day average. It peaks near 107 in mid-2017, moves between about 62 and 93 after that, and a Prophet forecast for the next 6 months stays around 67 to 82 tracks, with a shaded likely range." onerror="this.remove()"></figure>
+        <p class="lead">A music distributor wanted to understand its catalogue and plan releases around the charts. I cleaned and tested a catalogue of 114,000 tracks, then forecast how much space Pop will take in the Global Top 200 over the next 6 months.</p>
+
+        <dl class="case-meta">
+          <div><dt>Client</dt><dd>MeloWave, an independent music distributor (training project)</dd></div>
+          <div><dt>Role</dt><dd>Data analyst, from catalogue audit to forecast</dd></div>
+          <div><dt>Tools</dt><dd>Python · pandas · SciPy · Prophet · Matplotlib</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/AliyahHA/Analyze-anticipate-music-streaming-trends">GitHub repository</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="figures">
+          <div class="figure-stat"><b>113,549</b><span>tracks after cleaning</span></div>
+          <div class="figure-stat"><b>3</b><span>statistical questions tested</span></div>
+          <div class="figure-stat"><b>1,400</b><span>days of Global Top 200 charts</span></div>
+          <div class="figure-stat"><b>±18</b><span>tracks a day, the forecast's average error</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">01 · Context</p>
+        <div>
+          <h2>Context and business need</h2>
+          <p>MeloWave's director of musical studies had two questions. First, what does the catalogue really say about sound, popularity and explicit content? Second, can the labels see where a genre is heading, so they can plan their releases?</p>
+          <p>The brief asked for <strong>real statistical tests</strong>, not just charts, and for a forecast with a clear statement of what it can and can't tell the labels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">02 · Data</p>
+        <div>
+          <h2>Data: sources, quality, limits</h2>
+          <h3>Sources</h3>
+          <ul>
+            <li><strong>A Spotify catalogue</strong> of about 114,000 tracks, with genre, popularity, explicit flag and audio features (energy, loudness, danceability…).</li>
+            <li><strong>Spotify's daily Top 200 charts</strong> by genre and country, 2017 to 2020: almost 10 million rows.</li>
+            <li><strong>Release dates</strong> by genre, for the same years.</li>
+          </ul>
+          <h3>Quality</h3>
+          <ul>
+            <li>I removed 450 exact duplicates and 1 broken row, but kept about 23,800 rows where the same song appears under a second genre. That's a real feature of the catalogue, and genre comparisons need it.</li>
+            <li>5 days were missing from the charts. I checked each one against the whole Top 200: they were collection gaps, not days with no Pop, so I left them empty instead of putting 0.</li>
+          </ul>
+          <h3>Limits of the data</h3>
+          <ul>
+            <li>The charts stop in November 2020, and 2020 was a pandemic year.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">03 · Approach</p>
+        <div>
+          <h2>Approach: choices, tools, steps</h2>
+          <h3>1. Described the catalogue</h3>
+          <p>Distributions, skewness and outliers for every audio feature, a sound "fingerprint" per genre, and rankings of artists and tracks. Most variables aren't normal, so I chose rank-based tests.</p>
+          <h3>2. Tested three questions</h3>
+          <p>Spearman correlation for links between audio features, Kruskal-Wallis for popularity across 114 genres, and chi-square for explicit content by genre. For each one I reported the effect size, not only the p-value.</p>
+          <h3>3. Built one number per day</h3>
+          <p>I read the chart file in chunks and counted Pop tracks in the Global Top 200 each day.</p>
+          <h3>4. Tested the forecast before trusting it</h3>
+          <p>I hid the last 90 days, trained Prophet on the 1,310 days before, and measured how far off it was. Then I forecast 6 months ahead, and did the same for monthly Pop releases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">04 · Results</p>
+        <div>
+          <h2>Results, impact and recommendation</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Question</th><th>Test</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>Do audio features move together?</td><td>Spearman</td><td>Yes: energy and loudness, rho 0.75</td></tr>
+                <tr><td>Does popularity depend on genre?</td><td>Kruskal-Wallis</td><td>Yes: genre explains about 27% of the differences</td></tr>
+                <tr><td>Does explicit content depend on genre?</td><td>Chi-square</td><td>Yes: a clear link (Cramér's V 0.40)</td></tr>
+                <tr><td>How good is the Pop forecast?</td><td>Prophet, 90-day test</td><td>Off by about 18 tracks a day (MAPE 23%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>One finding I didn't expect: Pop's chart presence peaks midweek and drops on Fridays and Saturdays, even though Friday is the usual release day. My hypothesis is that other genres take more of the 200 places at the weekend.</p>
+          <div class="callout"><strong>What I recommended:</strong> set popularity targets genre by genre, not for the whole catalogue. Use each genre's sound fingerprint to position a release, and treat energy and loudness as one lever, since they move together. Read the Pop forecast as a trend, with a margin of about 18 tracks a day.</div>
+          <h3>Impact</h3>
+          <p>The labels get tested answers instead of impressions, and a forecast that comes with an honest error margin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">05 · Limits</p>
+        <div>
+          <h2>Limits and next steps</h2>
+          <h3>Limits</h3>
+          <ul>
+            <li>The forecast assumes the next 6 months look like the last 4 years. It can't see a viral hit or a surprise album.</li>
+            <li>The monthly release forecast is noisier (about 48 releases a month off), mostly because of one pandemic month, June 2020.</li>
+          </ul>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Add more recent chart data and re-test the forecast.</li>
+            <li>Check the weekend hypothesis by looking at which genres gain places on Fridays and Saturdays.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="export-market.html"><span>← Previous project</span><strong>Which countries to target for exporting organic chicken?</strong></a>
+        <a class="next" href="data-quality.html"><span>Next project →</span><strong>Can the wine merchant's product data be trusted?</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="copyright">© 2026 ELGAILY Aliyah · <a href="../index.html">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
