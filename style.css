@@ -183,6 +183,7 @@ a.project:hover .arrow { transform: translateX(4px); color: var(--link); }
    Watch section
    ========================================================= */
 .watch-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.watch-cols.two { grid-template-columns: repeat(2, 1fr); }
 .watch-cols h3 { font-family: var(--mono); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 .watch-cols ul { list-style: none; margin: 0; padding: 0; }
 .watch-cols li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
@@ -344,6 +345,7 @@ p.todo, h1.todo, h3.todo, ul.todo, li.todo, dd.todo { width: fit-content; }
   .avatar { width: 140px; height: 140px; }
   .section { padding: 64px 0; }
   .watch-cols { grid-template-columns: 1fr; gap: 24px; }
+  .watch-cols.two { grid-template-columns: 1fr; }
   .project { grid-template-columns: 28px 88px minmax(0, 1fr); gap: 0 14px; padding: 24px 8px; margin: 0 -8px; }
   .project p { font-size: 0.95rem; }
   .cover { margin: 4px 0 24px; border-radius: 6px; }
