@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asylum Recognition Study | ELGAILY Aliyah</title>
+  <meta name="description" content="Ten years of public UNHCR statistics on whether the chance of being recognised as a refugee depends on the country of asylum.">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Martian+Mono:wght@400&family=Piazzolla:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="alternate" hreflang="fr" href="../fr/projects/asylum-recognition.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">ELGAILY Aliyah</a>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Main">
+          <a href="../index.html#work" aria-current="page">Work</a>
+          <a href="../index.html#watch">Watch</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <button class="icon-btn theme-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <a class="icon-btn lang-btn" href="../fr/projects/asylum-recognition.html" hreflang="fr" lang="fr" title="Version française" aria-label="Version française">FR</a>
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#work">← All work</a>
+        <p class="mono-label" style="margin-top:32px">Project 08 · Python · API · SQL · Personal project</p>
+        <h1>Does the chance of being recognised as a refugee depend on where you apply?</h1>
+        <figure class="cover"><img src="../images/projects/asylum-recognition.png" alt="Bar chart of applicants from Türkiye, share protected at first decision in 2021–2025 by country of asylum: Canada 96%, Netherlands 84%, Switzerland and Belgium 56%, Greece 46%, Sweden 45%, United Kingdom 37%, Italy 25%, France 16%, Germany 15%, Republic of Korea 1%, Japan 0%." onerror="this.remove()"></figure>
+        <p class="lead">People from the same country can get very different answers depending on where they ask for asylum. Using ten years of public statistics from the United Nations High Commissioner for Refugees (UNHCR), I compared protection rates for the same nationalities across countries, and looked at where people wait longest for a decision.</p>
+
+        <dl class="case-meta">
+          <div><dt>Client</dt><dd>An imagined legal aid organisation (personal project)</dd></div>
+          <div><dt>Role</dt><dd>Data analyst, from choosing the question to the recommendation</dd></div>
+          <div><dt>Tools</dt><dd>Python · pandas · UNHCR API · SQLite · Matplotlib</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/AliyahHA/asylum-recognition-study">GitHub repository</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="figures">
+          <div class="figure-stat"><b>10</b><span>years of asylum statistics, 2016–2025</span></div>
+          <div class="figure-stat"><b>2.7 → 9.0 M</b><span>people waiting for a decision, 2016 to 2025</span></div>
+          <div class="figure-stat"><b>96</b><span>points between the lowest and highest rate for applicants from Türkiye</span></div>
+          <div class="figure-stat"><b>0</b><span>personal data: public totals only</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">01 · Context</p>
+        <div>
+          <h2>Context and business need</h2>
+          <p>I worked in humanitarian programmes for seven years. For this project I chose a question from that world: does the answer to an asylum claim depend on the country where it's made?</p>
+          <p>I wrote it for an imagined <strong>legal aid organisation</strong> that has to decide where its lawyers and caseworkers would make the biggest difference: where outcomes vary most, and where people wait longest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">02 · Data</p>
+        <div>
+          <h2>Data: sources, quality, limits</h2>
+          <h3>Sources</h3>
+          <ul>
+            <li><strong>UNHCR Refugee Data Finder</strong>, downloaded with its public API in Python: asylum applications, decisions and people still waiting, per year, country of origin and country of asylum, 2016–2025.</li>
+            <li>Only published totals: no personal data and no individual cases.</li>
+          </ul>
+          <h3>Quality traps I found</h3>
+          <ul>
+            <li><strong>Two sets of country codes.</strong> UNHCR's own codes aren't ISO codes: <code>AUS</code> is Austria in one and Australia in the other. All joins use the ISO columns.</li>
+            <li><strong>People or cases.</strong> Some countries count part of their decisions as cases, where a family is one case. I kept people only and flagged those countries.</li>
+            <li><strong>Closed files.</strong> They aren't a decision on the claim, so they stay out of the rate.</li>
+          </ul>
+          <h3>Limits of the data</h3>
+          <ul>
+            <li>Decisions in a year aren't about the same people who applied that year, so rates are approximate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">03 · Approach</p>
+        <div>
+          <h2>Approach: choices, tools, steps</h2>
+          <h3>1. Got the data from the API</h3>
+          <p>A short Python script downloads every year, country of origin and country of asylum, so the whole project can be rerun when new data comes out.</p>
+          <h3>2. Defined one clear measure</h3>
+          <p>Protection rate = people recognised or given another form of protection ÷ all decisions on the merits. It's the same definition UNHCR uses.</p>
+          <h3>3. Compared like with like</h3>
+          <p>First decisions only, because appeals have different rates, and only country pairs with at least 1,000 decisions in 2021–2025, so a few cases can't swing a rate.</p>
+          <h3>4. Stored it in SQL</h3>
+          <p>A SQLite database with one country table and three fact tables, and five queries that answer the business questions, including a window function to rank countries. Every query gives the same numbers as the notebook.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap section-grid">
+        <p class="mono-label">04 · Results</p>
+        <div>
+          <h2>Results, impact and recommendation</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Finding</th><th>What the data shows</th></tr></thead>
+              <tbody>
+                <tr><td>The queue keeps growing</td><td>People waiting for a decision went from 2.7 million in 2016 to 9.0 million in 2025</td></tr>
+                <tr><td>Where you apply matters</td><td>The gap is above 80 points for applicants from the Democratic Republic of the Congo, Venezuela, Türkiye, Pakistan and Colombia</td></tr>
+                <tr><td>Some are protected almost everywhere</td><td>Syrians and Eritreans have high rates in nearly every country</td></tr>
+                <tr><td>Queues are uneven</td><td>Germany, the United Kingdom and France decide about as many claims a year as they have waiting; Egypt, Costa Rica and Kenya have far longer queues</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>What I recommend:</strong> put legal support where queues are long and outcomes vary most for the same nationality. That's where well-prepared claims are most likely to change the result. Choose country pairs, not just countries, because the same country can treat two nationalities very differently.</div>
+          <h3>Impact</h3>
+          <p>Instead of a general sense that "it depends where you apply", the organisation gets a ranked, measured view of where that is true, and by how much.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" style="border-bottom:0">
+      <div class="wrap section-grid">
+        <p class="mono-label">05 · Limits</p>
+        <div>
+          <h2>Limits and next steps</h2>
+          <h3>Limits</h3>
+          <ul>
+            <li>A gap between countries can come from different applicant profiles or procedures, not only from different decisions.</li>
+            <li>The United States of America and Austria report no first decisions, so they're not in the country comparison.</li>
+          </ul>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Finish the Power BI report, so the organisation can pick any nationality and see the comparison itself.</li>
+            <li>Add monthly European data from Eurostat to see changes within a year.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="pager" aria-label="Projects">
+        <a class="prev" href="music-streaming.html"><span>← Previous project</span><strong>What drives a song's popularity, and where is Pop heading?</strong></a>
+        <a class="next" href="data-quality.html"><span>Next project →</span><strong>Can the wine merchant's product data be trusted?</strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="copyright">© 2026 ELGAILY Aliyah · <a href="../index.html">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
