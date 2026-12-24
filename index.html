@@ -196,7 +196,25 @@
         <p class="mono-label">Technology watch</p>
         <div>
           <h2>How I stay current.</h2>
-          <p class="intro">Data tools change fast. This is how I find new tools and methods, test them, and decide what to adopt.</p>
+          <p class="intro">Data tools change fast. I follow a few reliable sources, test new tools on real data from my projects, and only adopt what passes my criteria.</p>
+
+          <div class="watch-cols two">
+            <div>
+              <h3>Sources</h3>
+              <ul>
+                <li>Official documentation and release notes: Power BI monthly updates, dbt, pandas</li>
+                <li>GitHub: release notes and issues of the tools I use</li>
+                <li>The dbt Community and data analysts on LinkedIn</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Automations</h3>
+              <ul>
+                <li>GitHub "Watch → Releases" alerts on pandas, dbt-core, Pandera and Great Expectations</li>
+                <li>Google Alerts on "Power BI update" and "dbt release"</li>
+              </ul>
+            </div>
+          </div>
 
           <div class="watch-cols two">
             <div>
@@ -217,6 +235,14 @@
               </ul>
             </div>
           </div>
+
+          <h3 style="margin-top:48px">Results: what my watch changed in my work</h3>
+          <ul class="principles">
+            <li><strong>Adopted Pandera.</strong> I compared it with Great Expectations on the same 24 known errors. Both caught all 24, but Pandera was about 5× faster and needed 14 packages instead of 35 (<a href="projects/data-quality.html">project 10</a>).</li>
+            <li><strong>Adopted dbt tests.</strong> 58 automated tests run on every build of the student pipeline (<a href="projects/dbt-pipeline.html">project 02</a>).</li>
+            <li><strong>Chose rank-based statistical tests.</strong> I checked normality first, then used Spearman and Kruskal-Wallis because the data wasn't normal (<a href="projects/music-streaming.html">project 07</a>).</li>
+            <li><strong>Made downloads reproducible.</strong> I take data from the UNHCR API with a script instead of manual files, so the study can be rerun when new data comes out (<a href="projects/asylum-recognition.html">project 08</a>).</li>
+          </ul>
 
           <div class="table-wrap">
             <table>

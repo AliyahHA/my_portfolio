@@ -196,7 +196,25 @@
         <p class="mono-label">Veille technologique</p>
         <div>
           <h2>Comment je reste à jour.</h2>
-          <p class="intro">Les outils data évoluent vite. Voici comment je repère de nouveaux outils et méthodes, comment je les teste, et comment je décide de les adopter.</p>
+          <p class="intro">Les outils data évoluent vite. Je suis quelques sources fiables, je teste les nouveaux outils sur de vraies données de mes projets, et je n'adopte que ce qui répond à mes critères.</p>
+
+          <div class="watch-cols two">
+            <div>
+              <h3>Sources</h3>
+              <ul>
+                <li>Documentation officielle et notes de version : mises à jour mensuelles de Power BI, dbt, pandas</li>
+                <li>GitHub : notes de version et tickets des outils que j'utilise</li>
+                <li>La communauté dbt et les data analysts sur LinkedIn</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Automatisations</h3>
+              <ul>
+                <li>Alertes GitHub « Watch → Releases » sur pandas, dbt-core, Pandera et Great Expectations</li>
+                <li>Alertes Google sur « Power BI update » et « dbt release »</li>
+              </ul>
+            </div>
+          </div>
 
           <div class="watch-cols two">
             <div>
@@ -217,6 +235,14 @@
               </ul>
             </div>
           </div>
+
+          <h3 style="margin-top:48px">Résultats : ce que ma veille a changé dans mon travail</h3>
+          <ul class="principles">
+            <li><strong>Adoption de Pandera.</strong> Je l'ai comparé à Great Expectations sur les mêmes 24 erreurs connues. Les deux les ont toutes trouvées, mais Pandera était environ 5 fois plus rapide et demandait 14 paquets au lieu de 35 (<a href="projects/data-quality.html">projet 10</a>).</li>
+            <li><strong>Adoption des tests dbt.</strong> 58 tests automatiques tournent à chaque exécution du pipeline étudiants (<a href="projects/dbt-pipeline.html">projet 02</a>).</li>
+            <li><strong>Choix de tests statistiques sur les rangs.</strong> J'ai d'abord vérifié la normalité, puis utilisé Spearman et Kruskal-Wallis car les données ne suivaient pas une loi normale (<a href="projects/music-streaming.html">projet 07</a>).</li>
+            <li><strong>Téléchargements reproductibles.</strong> Je récupère les données par l'API du HCR avec un script plutôt qu'avec des fichiers manuels, pour pouvoir relancer l'étude quand de nouvelles données sortent (<a href="projects/asylum-recognition.html">projet 08</a>).</li>
+          </ul>
 
           <div class="table-wrap">
             <table>
