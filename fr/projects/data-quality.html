@@ -40,7 +40,7 @@
     <section class="case-hero">
       <div class="wrap">
         <a class="crumb" href="../index.html#work">← Tous les projets</a>
-        <p class="mono-label" style="margin-top:32px">Projet 10 · Python · Qualité des données · En cours</p>
+        <p class="mono-label" style="margin-top:32px">Projet 10 · Python · Qualité des données · Avec l'IA</p>
         <h1>Peut-on se fier aux données produits du caviste ?</h1>
         <figure class="cover"><img src="../../images/projects/data-quality.png" alt="Image du projet qualité des données" onerror="this.remove()"></figure>
         <p class="lead">Les données produits d'un caviste étaient nettoyées avec des contrôles ponctuels, et certaines corrections créaient de nouvelles erreurs. J'ai comparé deux outils de validation sur les mêmes 24 erreurs connues et refait le nettoyage autour de règles qui bloquent l'analyse tant qu'elles ne passent pas.</p>
@@ -49,7 +49,6 @@
           <div><dt>Client</dt><dd>BottleNeck, un caviste (projet de formation)</dd></div>
           <div><dt>Rôle</dt><dd>Data analyst, amélioration de mon propre notebook avec l'aide de l'IA</dd></div>
           <div><dt>Outils</dt><dd>Python · pandas · Pandera · Great Expectations</dd></div>
-          <div><dt>Liens</dt><dd><span class="todo">Lien vers le notebook / GitHub</span></dd></div>
         </dl>
       </div>
     </section>
@@ -84,7 +83,7 @@
           <ul>
             <li>Des prix négatifs et des stocks négatifs.</li>
             <li>Un statut de stock qui contredit la quantité : des produits à 0 en stock marqués « en stock ».</li>
-            <li>Un SKU en double qui fusionnait deux millésimes différents du même vin.</li>
+            <li>Un SKU avec un suffixe « -1 » (13127-1), que mon premier nettoyage fusionnait avec un autre vin : deux millésimes différents comptés comme un seul.</li>
             <li>Des clés stockées tantôt en nombre, tantôt en texte, ce qui casse les jointures et crée de fausses alertes.</li>
           </ul>
           <h3>Vérité terrain</h3>
@@ -134,7 +133,7 @@
           </div>
           <div class="callout"><strong>Décision : Pandera.</strong> Les règles sont écrites une fois, relancées après chaque correction, et bloquent l'analyse tant qu'elles ne passent pas. Le rapport d'erreurs est remis en forme avec une ligne par ligne en échec, pour que l'équipe métier corrige les systèmes sources.</div>
           <h3>Impact</h3>
-          <p class="todo">À compléter quand le notebook amélioré sera terminé : ce qui a changé pour l'analyse (erreurs qui ne l'atteignent plus, temps gagné, rapport utilisé par l'équipe).</p>
+          <p>Le notebook amélioré trouve les 24 erreurs connues, n'en crée aucune nouvelle, enregistre les 11 corrections et arrête l'analyse s'il reste une erreur bloquante. Il a aussi montré que ma première version comptait un produit deux fois, en perdait un autre, et modifiait un prix dans le code sans trace : la valeur du stock change de 6 296 € une fois corrigée. Le comité de direction dispose de chiffres dont la fiabilité peut être prouvée, et le responsable et le stagiaire reçoivent un rapport des 10 erreurs à corriger à la source.</p>
         </div>
       </div>
     </section>
@@ -152,7 +151,7 @@
           <h3>Suites</h3>
           <ul>
             <li>Revoir Great Expectations après sa version 2.0, ou si les rapports doivent être partagés avec beaucoup de monde.</li>
-            <li class="todo">Ajouter une suite de votre choix.</li>
+            <li>Confirmer les deux règles métier supposées avec le responsable, puis lancer le notebook sur chaque export mensuel.</li>
           </ul>
         </div>
       </div>
